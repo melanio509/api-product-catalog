@@ -16,7 +16,7 @@ API REST para gestão do catálogo de produtos e stock de uma loja online.
 ## Estrutura do projeto
 
 ```text
-backend/
+api-product-catalog/
 ├── app/
 │   ├── core/
 │   │   ├── config.py
@@ -36,7 +36,8 @@ backend/
 │   │   └── product_service.py
 │   │
 │   └── main.py
-│
+├── scripts/
+│   └── seed_products.py
 ├── .env
 ├── .env.example
 ├── .gitignore
@@ -57,12 +58,10 @@ O MongoDB pode ser executado localmente ou através de um container Docker.
 
 ---
 
-## 1. Clonar o projeto
-
+## 1. Instalar o projeto
+Baixar e descompactar o projeto. Abra o terminal e mude para a pasta do projeto:
 ```text
-git clone <URL_DO_REPOSITORIO>
-
-cd backend
+cd api-product-catalog
 ```
 
 ---
@@ -147,6 +146,15 @@ JSON:
 ```
 
 ---
+
+
+## Dados iniciais
+
+Na raiz do projeto, execute o comando abaixo para inserir produtos de teste na base de dados:
+
+```text
+python -m scripts.seed_products
+```
 
 ## Principais operações - Rotas
 
